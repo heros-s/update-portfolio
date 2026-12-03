@@ -31,7 +31,7 @@
     "id": 1,
     "key": "pjt1",
     "fluxo": "isadora-horas-extras",
-    "slug": "automacao-horas-extras-n8n-slack",
+    "slug": "isadora-assistente-horas-extras-google-chat",
     "titulo": "Isadora: Assistente de Horas Extras e RH no Google Chat",
     "subtitulo": "Cards interativos, IA com guardrails e relatórios automáticos substituem a cobrança manual de horas extras.",
     "descricaoCurta": "Cards interativos, IA com guardrails e relatórios automáticos substituem a cobrança manual de horas extras.",
