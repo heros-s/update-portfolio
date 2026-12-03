@@ -84,12 +84,12 @@ function Ponto({ locale }: { locale: Locale }) {
         },
         en: {
             title: 'timesheet report',
-            cols: ['employee', 'date', 'overtime', 'ticket?', 'manual action'],
-            actions: ['nudge employee', 'nudge manager', 'check', 'nudge employee', 'nudge manager', 'check'],
-            tickets: ['no', 'pending', '?', 'no', 'pending', '?'],
+            cols: ['employee', 'date', 'overtime', 'justification', 'status'],
+            actions: ['nudge employee', 'awaiting manager', 'to check', 'nudge employee', 'awaiting manager', 'to check'],
+            tickets: ['not sent', 'sent', '?', 'not sent', 'sent', '?'],
             more: '… ~300 records per month',
             caption:
-                'Every day HR pulled the timesheet report, filtered who worked overtime, checked one by one whether a ticket existed and chased employees or managers individually: about 2 hours a day.',
+                'Every day HR pulled the timesheet report, filtered who worked overtime, checked one by one who had justified and chased employees or managers individually: about 2 hours a day.',
         },
     }[locale]
     return (
