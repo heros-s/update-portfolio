@@ -2,7 +2,6 @@
 
 import { useRef, useState, useSyncExternalStore } from 'react'
 import {
-    AnimatePresence,
     motion,
     useMotionValueEvent,
     useReducedMotion,
@@ -160,20 +159,21 @@ export function Trajetoria() {
                                             {t(`experience.items.${d.key}.title`)}
                                             <span className="font-normal text-muted-foreground"> · {company}</span>
                                         </h3>
-                                        <AnimatePresence initial={false}>
-                                            {expanded && (
-                                                <motion.p
-                                                    key="desc"
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: 'auto', opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
-                                                    className="overflow-hidden text-[15px] leading-relaxed text-muted-foreground"
-                                                >
-                                                    {t(`experience.items.${d.key}.description`)}
-                                                </motion.p>
+                                        {/* Abre/fecha com grid-template-rows em CSS, não com height: 'auto' do
+                                            motion: para resolver 'auto' ele mede o DOM e chama window.scrollTo,
+                                            o que cancela a rolagem suave dos links de âncora (ex.: "Contato")
+                                            no meio desta seção. */}
+                                        <div
+                                            aria-hidden={!expanded}
+                                            className={cn(
+                                                'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
+                                                expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                             )}
-                                        </AnimatePresence>
+                                        >
+                                            <p className="overflow-hidden text-[15px] leading-relaxed text-muted-foreground">
+                                                {t(`experience.items.${d.key}.description`)}
+                                            </p>
+                                        </div>
                                     </motion.li>
                                 )
                             })}
