@@ -14,7 +14,7 @@
   },
   "hero": {
     "status": "disponível para freelances",
-    "shipped": "7 projetos entregues desde jul/2024",
+    "shipped": "9 projetos entregues desde jul/2024",
     "headline": "Automatizo o trabalho que ninguém deveria fazer à mão.",
     "subtitle": "Business Analytics & Automação em Curitiba. Fluxos em n8n e Python, dashboards em Power BI e agentes de IA no Slack.",
     "ctaPrimary": "Ver projetos",
@@ -32,9 +32,10 @@
   "projects": {
     "sectionTitle": "Projetos",
     "sectionSubtitle": "Casos práticos focados em eficiência operacional",
-    "countLabel": "{count} execuções",
+    "countLabel": "{count, plural, one {# execução} other {# execuções}}",
     "filterLabel": "filtro",
     "statusShipped": "entregue",
+    "statusRunning": "em produção",
     "columns": {"status":"status","flow":"fluxo","beforeAfter":"antes → depois","frequency":"frequência"},
     "beforeLabel": "antes",
     "afterLabel": "depois",
@@ -42,10 +43,185 @@
       "all": "Todos",
       "automation": "Automação",
       "bi": "BI & Analytics",
-      "dataEngineering": "Data Engineering"
+      "dataEngineering": "Data Engineering",
+      "web": "Desenvolvimento Web"
     },
     "viewCase": "Ver caso completo →",
     "items": {
+      "pjt9": {
+        "title": "Plataforma de Inteligência Comercial com IA",
+        "subtitle": "CRM de leitura sobre o Pipedrive que junta funil, produção e IA numa definição única de métrica",
+        "run": {
+          "before": "~77 h/mês",
+          "after": "a cada 15 min",
+          "frequency": "contínua"
+        },
+        "category": "dataEngineering",
+        "tags": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "React",
+          "TypeScript"
+        ],
+        "problem": "O time comercial acompanhava o funil no CRM (Pipedrive), os indicadores em painéis do Power BI e o faturamento em planilhas exportadas de vários sistemas. A mesma métrica (conversão, parado, previsão) dava números diferentes em cada lugar, a liderança montava relatórios mensais à mão e o comercial não tinha uma visão do que fazer a seguir. A produção diária (faturamento por canal) era consolidada manualmente numa planilha de cálculo.",
+        "solution": "Plataforma web interna construída em dupla, com IA como par de programação. Ela lê o Pipedrive sem nunca escrever nele (o CRM continua sendo o sistema de registro), sincroniza a cada 15 minutos e recalcula tudo a partir de um único módulo de métricas, com teste automatizado para cada fórmula. Telas: funil por marca e por produto (estoque e safra), kanban, agenda de previsões, conversão mês a mês contra meta, ranking do time, qualidade dos dados, relatórios em PPTX e acompanhamento da produção diária lendo direto dos bancos dos canais. Um assistente de IA responde perguntas usando só os dados das próprias telas, e os nomes de clientes são anonimizados antes de chegar ao modelo.",
+        "techStack": [
+          "Python",
+          "FastAPI",
+          "SQLAlchemy/Alembic",
+          "PostgreSQL",
+          "React",
+          "TypeScript",
+          "Vite",
+          "Recharts",
+          "Docker",
+          "GitLab CI",
+          "n8n",
+          "Pipedrive API",
+          "LLM (OpenRouter)"
+        ],
+        "myRole": [
+          "Entrei no projeto em out/2026 e fiz 254 dos 422 commits",
+          "Painel dentro do próprio Pipedrive (app privado com OAuth/JWT) para registrar etapa e previsão por produto do negócio",
+          "Visões por produto (kanban com arrastar, agenda e calendário de previsões) e o modelo \"marcas e produtos\" no lugar de \"negócios\"",
+          "Fluxo de ganho parcial integrado ao n8n (endpoint e webhook): o que fechou vira ganho e o resto continua como negociação nova",
+          "Aba de conversão mês a mês com metas por modalidade, fotos históricas do funil e exportação para slide",
+          "Produção diária: leitura de 4+ fontes (SMS, e-mail, RCS, cartas), regras por cliente, travas de projeção e exportação no modelo antigo de Excel",
+          "Guardas da IA (escopo, tentativa de manipulação, vazamento) e troca de modelo com cache de prompt"
+        ],
+        "impact": [
+          "Uma definição por métrica: tela, relatório e IA chamam a mesma função",
+          "Relatórios mensal e semanal gerados em PPTX a partir da base, sem montagem manual",
+          "Produção do mês acompanhada dia a dia, até D-1, em vez de esperar o fechamento",
+          "Etapa e previsão por produto registradas sem sair do CRM",
+          "IA que cita a fonte de cada número e não envia dado de cliente identificado",
+          "As 8 telas do antigo painel de Power BI reconstruídas, com o menu reduzido de 22 para 11 itens",
+          "O deck de passagem do funil, antes montado à mão, virou um relatório gerado na hora"
+        ],
+        "metrics": {
+          "timeSaved": {
+            "label": "Tempo economizado",
+            "value": "~0,5 h/dia por pessoa · ~77 h/mês no time (7 usuários ativos × 22 dias)"
+          },
+          "reports": {
+            "label": "Relatórios automáticos",
+            "value": "~12 h/mês a menos montando apresentações"
+          },
+          "payback": {
+            "label": "Payback",
+            "value": "~1,3 mês"
+          },
+          "quality": {
+            "label": "Qualidade",
+            "value": "600+ testes automatizados, ~150 rotas de API, CI em todo merge"
+          },
+          "delivery": {
+            "label": "Entregas",
+            "value": "400+ commits e 30+ versões publicadas em ~10 semanas"
+          },
+          "sync": {
+            "label": "Atualização",
+            "value": "Sincronização a cada 15 min"
+          }
+        },
+        "challenges": [
+          "Sincronização incremental com o Pipedrive sem webhook (regra de não escrever no CRM), com conferência de excluídos e histórico de etapas",
+          "Cache em memória invalidado por versão (sync, planilha importada, configuração alterada) para as telas pesadas abrirem rápido",
+          "Anonimização reversível no streaming da IA: o nome sai como código e volta com a grafia que a pessoa viu",
+          "Regras de negócio que mudaram no meio do caminho (funil novo, produto renomeado, POC opcional) sem fixar nada no código: tudo em configuração",
+          "Ler bancos legados só com SELECT, no nível de job e sem dado pessoal"
+        ],
+        "funFact": "Toda decisão de negócio entra numa tabela datada no plano do projeto antes de virar código. São mais de cem linhas de \"decidido em dd/mm\" que a própria IA consulta para não contradizer o time.",
+        "categories": [
+          "Engenharia de Dados",
+          "BI & Analytics",
+          "Automação"
+        ]
+      },
+      "pjt8": {
+        "title": "Portão Seguro para Demonstrações Comerciais",
+        "subtitle": "Plataforma que protege as demos comerciais com PIN por demonstração, login Google e precificação integrada",
+        "run": {
+          "before": "~3 h por demo",
+          "after": "~30 min",
+          "frequency": "contínua"
+        },
+        "category": "web",
+        "tags": [
+          "Node.js",
+          "Next.js",
+          "Docker",
+          "Nginx",
+          "PostgreSQL"
+        ],
+        "problem": "As demos comerciais são apresentadas aos clientes por QR Code em reuniões, muitas vezes fora da empresa e na rede do próprio cliente, que pode ser um concorrente. Qualquer link direto expunha o produto. Para cada reunião, o comercial gastava cerca de 3 h montando uma apresentação com o logo, as cores e as soluções do cliente, enviando o link e conferindo o acesso. As ferramentas internas (precificação, simulador de complexidade, portal do gestor) estavam espalhadas, cada uma com um jeito diferente de entrar. Assumi o projeto em andamento, depois da saída do desenvolvedor que o começou.",
+        "solution": "Desenvolvi um portão de autenticação que fica na frente de todas as demonstrações: nenhum HTML, CSS ou JS de demo é acessível sem passar por ele. O vendedor libera um PIN de 6 dígitos para uma demo específica, e o cliente digita o PIN e recebe um cookie assinado que abre só aquela demo. O time interno entra com login Google corporativo ou com usuário e senha e vê um painel com todas as ferramentas, com perfis (comercial, marketing, gestor) que definem o que cada pessoa enxerga. O portão é escrito em Node.js puro, sem nenhuma dependência npm, para reduzir a superfície de ataque de supply chain. As demos com backend próprio (Next.js, Flask) rodam como serviços separados e são servidas por proxy reverso. A Apresentação Imersiva busca sozinha o logo e as cores do cliente por API e monta a jornada personalizada em minutos. Também migrei a hospedagem da Vercel para um servidor dedicado, com Docker, Nginx e deploy pelo GitLab CI.",
+        "techStack": [
+          "Node.js (sem dependências npm)",
+          "Next.js",
+          "React",
+          "Python/Flask",
+          "PHP",
+          "PostgreSQL",
+          "Redis",
+          "Docker Compose",
+          "Nginx",
+          "GitLab CI",
+          "OAuth 2.0/OIDC"
+        ],
+        "architectureNotes": [
+          "Duas portas de acesso independentes: uma para clientes (PIN por demo) e outra para operadores (painel completo). As chaves de assinatura são derivadas (HKDF) de um único segredo com contextos separados, então um tipo de cookie nunca pode ser forjado como o outro",
+          "Login Google (OIDC + PKCE): a assinatura do token é validada, o domínio corporativo é exigido e o e-mail tem de estar na lista de operadores",
+          "Proteção contra força bruta: limite de tentativas por IP, com o IP real definido pelo proxy (o cliente não consegue falsificá-lo)",
+          "Revogação de acesso via Redis e marca d'água forense nas páginas servidas",
+          "Falhar fechado ou aberto: a checagem de cookie sempre nega em caso de erro, e os serviços acessórios (revogação, log de uso, e-mail) nunca derrubam o portão",
+          "Serviços em Docker Compose atrás do Nginx, o único com porta publicada; os serviços internos recusam o que não vem do proxy",
+          "Deploy por tag no GitLab CI: os testes rodam dentro do build das imagens, então imagem com teste falhando nunca é publicada. Depois do deploy, um script tenta forjar cada tipo de cookie e confirma que todas as tentativas são recusadas",
+          "Precificação integrada à demo Smart Journey: o vendedor monta a proposta, gera um PDF de preços e um PPTX de proposta e pode pedir um preço abaixo do mínimo. O pedido vai para uma fila de aprovação do gestor, com aviso por e-mail, e o PDF sai com o selo \"sujeito a aprovação\" até ser aprovado",
+          "Indicadores de uso para o marketing (logins, PINs, tempo de tela por demo), sem guardar IP nem e-mail"
+        ],
+        "impact": [
+          "Tempo de preparo de cada apresentação cai de ~3 h para ~30 min (projeção)",
+          "Nenhuma demo fica exposta por link direto: todo acesso passa pelo portão",
+          "Acesso do cliente limitado a uma demo e revogável a qualquer momento",
+          "Ferramentas internas reunidas em um só painel com login Google",
+          "Proposta comercial (PDF de preços + PPTX) gerada direto da demo, com aprovação do gestor para descontos abaixo do mínimo",
+          "Marketing passou a medir o uso real de cada demo",
+          "26 suítes de testes automatizados e deploy versionado com rollback",
+          "Medição de uso já em produção, para trocar as projeções por números reais"
+        ],
+        "metrics": {
+          "timePerDemo": {
+            "label": "Tempo por apresentação (projeção)",
+            "value": "−83% (de ~3 h para ~30 min)"
+          },
+          "hoursBack": {
+            "label": "Horas devolvidas ao comercial (projeção)",
+            "value": "~52 h/mês (2,5 h × 3 apresentações/mês × 7 vendedores)"
+          },
+          "payback": {
+            "label": "Payback (projeção)",
+            "value": "~3 meses"
+          },
+          "roi": {
+            "label": "ROI anual (projeção)",
+            "value": "~294%"
+          }
+        },
+        "challenges": [
+          "Fazer autenticação, cookies, proxy reverso e criptografia só com módulos nativos do Node, sem bibliotecas",
+          "Migrar o projeto da Vercel para um servidor dedicado com Docker, Nginx e CI/CD no GitLab sem interromper o uso",
+          "Pôr apps de stacks diferentes (Node puro, Next.js, Flask, PHP estático) atrás do mesmo portão",
+          "Decidir, caso a caso, onde o sistema deve falhar fechado e onde deve falhar aberto",
+          "Implementar OIDC à mão: PKCE, validação de assinatura RS256 com JWKS, nonce e state"
+        ],
+        "funFact": "O portão inteiro roda sem um único npm install: zero dependências de terceiros.",
+        "categories": [
+          "Desenvolvimento Web",
+          "Automação"
+        ]
+      },
       "pjt1": {
         "title": "Automação de Aprovação de Horas Extras",
         "subtitle": "Fluxo n8n + Slack reduzindo 2h/dia de trabalho manual do RH",
@@ -521,6 +697,8 @@
       "architecture": "Arquitetura",
       "keyMetrics": "Métricas Principais",
       "keyFeatures": "Funcionalidades-Chave",
+      "architectureNotes": "Arquitetura",
+      "myRole": "Minha Parte",
       "dataInputs": "Dados de Entrada",
       "pipeline": "Pipeline",
       "funFact": "Fun Fact"
@@ -529,11 +707,13 @@
       "clickToEnlarge": "Clique para ampliar",
       "closeZoom": "Fechar zoom",
       "video": "vídeo da execução",
-      "image": "Imagem do projeto"
+      "image": "Imagem do projeto",
+      "illustrative": "reconstituição ilustrativa"
     },
     "projectNotFound": "Projeto não encontrado",
     "back": "projetos",
     "statusShipped": "entregue",
+    "statusRunning": "em produção",
     "meta": {
       "frequency": "frequência",
       "categories": "categorias",

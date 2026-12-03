@@ -9,6 +9,8 @@ export interface ProjectRowData {
     title: string
     stack: string[]
     statusLabel: string
+    /** Em produção, ainda sem resultado medido: status âmbar "rodando" em vez do verde. */
+    running?: boolean
     before: string
     after: string
     frequency: string
@@ -23,8 +25,8 @@ export function ProjectRow({ row, labels }: { row: ProjectRowData; labels: { bef
             className="group grid grid-cols-1 gap-x-6 gap-y-3 border-b border-border px-1 py-5 transition-colors hover:bg-surface md:grid-cols-[110px_minmax(0,1fr)_250px_120px] md:items-baseline md:px-3"
         >
             <span className="flex items-baseline justify-between font-mono text-[13px] md:contents">
-                <span className="text-ok">
-                    <span aria-hidden="true">● </span>
+                <span className={row.running ? 'text-run' : 'text-ok'}>
+                    <span aria-hidden="true">{row.running ? '◐ ' : '● '}</span>
                     {row.statusLabel}
                 </span>
                 <span className="text-muted-foreground md:order-last">{row.frequency}</span>

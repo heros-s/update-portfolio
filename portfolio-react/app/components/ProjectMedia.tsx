@@ -8,10 +8,12 @@ interface ProjectMediaProps {
     imagens: string[]
     video?: string
     titulo: string
+    /** Mockups e diagramas feitos para o case, não capturas reais (DESIGN.md §6). */
+    ilustrativas?: boolean
 }
 
 // Mídia do case como figura de relatório: moldura "sunken", legenda mono, zoom em Dialog.
-export function ProjectMedia({ imagens, video, titulo }: ProjectMediaProps) {
+export function ProjectMedia({ imagens, video, titulo, ilustrativas }: ProjectMediaProps) {
     const t = useTranslations('projectPage')
     const isSvg = (url: string) => url.toLowerCase().endsWith('.svg')
 
@@ -21,7 +23,7 @@ export function ProjectMedia({ imagens, video, titulo }: ProjectMediaProps) {
     return (
         <div className="flex flex-col gap-6">
             <div className={video ? 'grid gap-6 lg:grid-cols-2' : 'grid gap-6'}>
-                {main && <Figure {...main} titulo={titulo} isSvg={isSvg(main.src)} priority />}
+                {main && <Figure {...main} titulo={titulo} isSvg={isSvg(main.src)} ilustrativa={ilustrativas} priority />}
                 {video && (
                     <figure className="flex flex-col border border-border bg-sunken">
                         <div className="relative aspect-video">
@@ -46,7 +48,7 @@ export function ProjectMedia({ imagens, video, titulo }: ProjectMediaProps) {
                 <div className="flex flex-wrap justify-center gap-6">
                     {rest.map((f) => (
                         <div key={f.src} className="w-full md:w-[calc(50%-0.75rem)]">
-                            <Figure {...f} titulo={titulo} isSvg={isSvg(f.src)} />
+                            <Figure {...f} titulo={titulo} isSvg={isSvg(f.src)} ilustrativa={ilustrativas} />
                         </div>
                     ))}
                 </div>
@@ -60,12 +62,14 @@ function Figure({
     n,
     titulo,
     isSvg,
+    ilustrativa,
     priority,
 }: {
     src: string
     n: number
     titulo: string
     isSvg: boolean
+    ilustrativa?: boolean
     priority?: boolean
 }) {
     const t = useTranslations('projectPage')
@@ -104,6 +108,7 @@ function Figure({
             <figcaption className="flex justify-between gap-4 border-t border-border px-4 py-2.5 font-mono text-xs text-muted-foreground">
                 <span>
                     {t('figure')} {n}
+                    {ilustrativa && <span className="text-run"> · {t('media.illustrative')}</span>}
                 </span>
                 <span aria-hidden="true">{t('media.clickToEnlarge')}</span>
             </figcaption>

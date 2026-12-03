@@ -16,6 +16,7 @@ const FILTERS = [
     { key: 'automacao', labelKey: 'filters.automation' },
     { key: 'bi', labelKey: 'filters.bi' },
     { key: 'data', labelKey: 'filters.dataEngineering' },
+    { key: 'web', labelKey: 'filters.web' },
 ] as const
 
 type Run = { before: string; after: string; frequency: string; countPrefix?: string; countSuffix?: string }
@@ -28,12 +29,14 @@ export default function Home() {
     const projects = projectsData.projetos.map((p) => {
         const run = t.raw(`items.${p.key}.run`) as Run
         const contagem = (p as { contagem?: { de: number; para: number } }).contagem
+        const running = p.status === 'em-producao'
         const row: ProjectRowData = {
             slug: p.slug,
             flow: p.fluxo,
             title: t(`items.${p.key}.title`),
             stack: p.tecnologias,
-            statusLabel: t('statusShipped'),
+            statusLabel: running ? t('statusRunning') : t('statusShipped'),
+            running,
             before: run.before,
             after: run.after,
             frequency: run.frequency,
