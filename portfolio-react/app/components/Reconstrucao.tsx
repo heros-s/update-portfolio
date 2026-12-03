@@ -59,7 +59,8 @@ function Chain({ steps }: { steps: string[] }) {
     )
 }
 
-// pjt1: relatório de ponto conferido linha a linha (~300 registros/mês, ~2 h/dia).
+// pjt1: relatório de ponto conferido linha a linha (~300 registros/mês, ~2 h/dia):
+// quem justificou a hora extra e quem ainda precisava ser cobrado.
 // Linhas simuladas.
 const PONTO_ROWS = [
     { name: 'Ana Souza', date: { pt: '03/11', en: 'Nov 03' }, overtime: '1h20' },
@@ -74,12 +75,12 @@ function Ponto({ locale }: { locale: Locale }) {
     const c = {
         pt: {
             title: 'relatório de ponto',
-            cols: ['colaborador', 'data', 'h. extra', 'chamado?', 'ação manual'],
-            actions: ['cobrar colaborador', 'cobrar gestor', 'conferir', 'cobrar colaborador', 'cobrar gestor', 'conferir'],
-            tickets: ['não', 'pendente', '?', 'não', 'pendente', '?'],
+            cols: ['colaborador', 'data', 'h. extra', 'justificativa', 'situação'],
+            actions: ['cobrar colaborador', 'aguarda gestor', 'a conferir', 'cobrar colaborador', 'aguarda gestor', 'a conferir'],
+            tickets: ['não enviada', 'enviada', '?', 'não enviada', 'enviada', '?'],
             more: '… ~300 registros por mês',
             caption:
-                'Todo dia o RH extraía o relatório de ponto, filtrava quem fez hora extra, conferia um a um se o chamado existia e cobrava colaborador ou gestor individualmente: cerca de 2 horas por dia.',
+                'Todo dia o RH extraía o relatório de ponto, filtrava quem fez hora extra, conferia um a um quem tinha justificado e cobrava colaborador ou gestor individualmente: cerca de 2 horas por dia.',
         },
         en: {
             title: 'timesheet report',
