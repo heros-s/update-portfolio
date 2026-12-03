@@ -46,8 +46,12 @@
         "mensal": "~40 horas/mês"
     },
     "desafios": "Workspace Add-on em vez da API nativa do Chat. DM entre humano e app com Domain-Wide Delegation. Identificadores estáveis. IA com guardrails e escopo fechado. Falhas que não derrubam a varredura.",
-    "imagens": ["/projects/slack-print-en.JPG"],
-    "video": "https://www.youtube.com/embed/rrQgWHtkBcg?si=zcxhcCAGuDnbndCZ",
+    "imagens": ["/projects/isadora-fluxo-{locale}.svg"],
+    "midiaPendente": [
+        "captura do card de justificativa e do card de aprovação do gestor (dados fictícios)",
+        "captura de uma resposta do agente de políticas (dados fictícios)",
+        "vídeo curto da execução da V2 (opcional, substitui o vídeo da V1)"
+    ],
     "status": "producao"
     },
     {
