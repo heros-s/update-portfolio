@@ -731,6 +731,7 @@
     "metrics": "metrics",
     "figure": "fig.",
     "nextRun": "next run",
+    "nextSteps": "next steps",
     "readingProgress": "reading progress"
   }
 }

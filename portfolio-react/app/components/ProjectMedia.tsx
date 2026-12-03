@@ -10,18 +10,29 @@ interface ProjectMediaProps {
     titulo: string
     /** Mockups e diagramas feitos para o case, não capturas reais (DESIGN.md §6). */
     ilustrativas?: boolean
+    /** Mídias ainda não entregues: só aparecem em desenvolvimento, como lembrete. */
+    pendentes?: string[]
 }
 
 // Mídia do case como figura de relatório: moldura "sunken", legenda mono, zoom em Dialog.
-export function ProjectMedia({ imagens, video, titulo, ilustrativas }: ProjectMediaProps) {
+export function ProjectMedia({ imagens, video, titulo, ilustrativas, pendentes }: ProjectMediaProps) {
     const t = useTranslations('projectPage')
     const isSvg = (url: string) => url.toLowerCase().endsWith('.svg')
 
     const figures = imagens.map((src, i) => ({ src, n: i + 1 }))
     const [main, ...rest] = figures
 
+    const showPending = process.env.NODE_ENV !== 'production' && pendentes && pendentes.length > 0
+
     return (
         <div className="flex flex-col gap-6">
+            {showPending && (
+                <ul className="flex flex-col gap-1 border border-dashed border-run/60 p-4 font-mono text-xs text-run">
+                    {pendentes.map((p) => (
+                        <li key={p}>TODO mídia (só em dev): {p}</li>
+                    ))}
+                </ul>
+            )}
             <div className={video ? 'grid gap-6 lg:grid-cols-2' : 'grid gap-6'}>
                 {main && <Figure {...main} titulo={titulo} isSvg={isSvg(main.src)} ilustrativa={ilustrativas} priority />}
                 {video && (

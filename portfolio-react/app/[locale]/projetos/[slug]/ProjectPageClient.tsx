@@ -18,6 +18,7 @@ interface ProjectPageClientProps {
 
 type Run = { before: string; after: string; frequency: string; countPrefix?: string; countSuffix?: string }
 type Metric = { label: string; value: string | number }
+type Step = { title: string; text: string }
 
 // Campos extras que alguns cases têm; os sequenciais viram cadeia de nós.
 // architectureNotes é arquitetura em tópicos independentes (lista, não cadeia);
@@ -29,6 +30,7 @@ type Project = (typeof projectsData.projetos)[number] & {
     video?: string
     contagem?: { de: number; para: number }
     imagensIlustrativas?: boolean
+    midiaPendente?: string[]
 }
 
 function countFor(p: Project, run: Run): BeforeAfterCount | undefined {
@@ -64,6 +66,9 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
     const metrics = tp.raw(`${k}.metrics`) as Record<string, Metric>
     const challenges = tp.raw(`${k}.challenges`) as string[] | string
     const funFact = tp.has(`${k}.funFact`) ? tp(`${k}.funFact`) : null
+    // Opcionais: a solução em passos numerados e um bloco curto de planejamento no impacto.
+    const solutionSteps = tp.has(`${k}.solutionSteps`) ? (tp.raw(`${k}.solutionSteps`) as Step[]) : null
+    const nextSteps = tp.has(`${k}.nextSteps`) ? tp(`${k}.nextSteps`) : null
     const detailField = DETAIL_FIELDS.find((f) => tp.has(`${k}.${f}`))
     const details = detailField ? (tp.raw(`${k}.${detailField}`) as string[]) : null
 
@@ -122,6 +127,7 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
                     video={project.video}
                     titulo={tp(`${k}.title`)}
                     ilustrativas={project.imagensIlustrativas}
+                    pendentes={project.midiaPendente}
                 />
 
                 <ol className="flex flex-col">
@@ -136,6 +142,20 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
 
                     <Node slug={t('nodes.solution')} heading={t('sections.solution')}>
                         <Prose>{tp(`${k}.solution`)}</Prose>
+                        {solutionSteps && (
+                            <ol className="flex max-w-[68ch] flex-col gap-3">
+                                {solutionSteps.map((s, i) => (
+                                    <li key={s.title} className="grid grid-cols-[2rem_minmax(0,1fr)] text-lg leading-relaxed">
+                                        <span aria-hidden="true" className="font-mono text-[15px] leading-[1.75rem] text-muted-foreground">
+                                            {String(i + 1).padStart(2, '0')}
+                                        </span>
+                                        <span>
+                                            <strong className="font-semibold">{s.title}.</strong> {s.text}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
                         <p className="font-mono text-[13px] text-muted-foreground">
                             {t('meta.stack')}: <span className="text-foreground">{stack.join(', ')}</span>
                         </p>
@@ -175,6 +195,11 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
                                 </div>
                             ))}
                         </dl>
+                        {nextSteps && (
+                            <p className="max-w-[68ch] border-l-2 border-border pl-4 text-[15px] leading-relaxed text-muted-foreground">
+                                <span className="font-mono text-[13px]">{t('nextSteps')}:</span> {nextSteps}
+                            </p>
+                        )}
                     </Node>
 
                     <Node slug={t('nodes.learnings')} heading={t('sections.challenges')}>
