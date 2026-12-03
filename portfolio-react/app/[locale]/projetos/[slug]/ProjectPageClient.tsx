@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useScroll } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import projectsData from '../data/projects.json'
 import { Link } from '../../../../i18n/navigation'
 import { ProjectMedia } from '../../../components/ProjectMedia'
@@ -20,10 +20,16 @@ type Run = { before: string; after: string; frequency: string; countPrefix?: str
 type Metric = { label: string; value: string | number }
 
 // Campos extras que alguns cases têm; os sequenciais viram cadeia de nós.
-const DETAIL_FIELDS = ['architecture', 'pipeline', 'keyFeatures', 'keyMetrics', 'dataInputs'] as const
+// architectureNotes é arquitetura em tópicos independentes (lista, não cadeia);
+// myRole é a parte do autor num projeto feito em equipe.
+const DETAIL_FIELDS = ['architecture', 'architectureNotes', 'myRole', 'pipeline', 'keyFeatures', 'keyMetrics', 'dataInputs'] as const
 const SEQUENTIAL = new Set(['architecture', 'pipeline'])
 
-type Project = (typeof projectsData.projetos)[number] & { video?: string; contagem?: { de: number; para: number } }
+type Project = (typeof projectsData.projetos)[number] & {
+    video?: string
+    contagem?: { de: number; para: number }
+    imagensIlustrativas?: boolean
+}
 
 function countFor(p: Project, run: Run): BeforeAfterCount | undefined {
     return p.contagem
@@ -39,6 +45,7 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
     const tp = useTranslations('projects.items')
     const t = useTranslations('projectPage')
     const tProjects = useTranslations('projects')
+    const locale = useLocale()
     const { scrollYProgress } = useScroll()
 
     if (!project) {
@@ -46,6 +53,9 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
     }
 
     const k = project.key
+    const running = project.status === 'em-producao'
+    // Imagens com texto têm uma versão por idioma: "{locale}" no caminho.
+    const imagens = project.imagens.map((src) => src.replace('{locale}', locale))
     const run = tp.raw(`${k}.run`) as Run
     const labels = { before: tProjects('beforeLabel'), after: tProjects('afterLabel') }
     const categories = (tp.raw(`${k}.categories`) as string[] | undefined) ?? project.categorias
@@ -78,7 +88,11 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
                             ← {t('back')}
                         </Link>
                         <p className="flex flex-wrap gap-x-3 font-mono text-[13px]">
-                            <span className="text-ok">● {t('statusShipped')}</span>
+                            {running ? (
+                                <span className="text-run">◐ {t('statusRunning')}</span>
+                            ) : (
+                                <span className="text-ok">● {t('statusShipped')}</span>
+                            )}
                             <span className="text-muted-foreground">{project.fluxo}</span>
                         </p>
                         <h1 className="max-w-[22ch] text-4xl leading-[1.02] font-bold tracking-[-0.03em] text-balance md:text-6xl">
@@ -103,7 +117,12 @@ export function ProjectPageClient({ slug }: ProjectPageClientProps) {
                     </dl>
                 </header>
 
-                <ProjectMedia imagens={project.imagens} video={project.video} titulo={tp(`${k}.title`)} />
+                <ProjectMedia
+                    imagens={imagens}
+                    video={project.video}
+                    titulo={tp(`${k}.title`)}
+                    ilustrativas={project.imagensIlustrativas}
+                />
 
                 <ol className="flex flex-col">
                     <Node slug={t('nodes.problem')} heading={t('sections.problem')}>

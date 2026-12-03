@@ -1,6 +1,33 @@
 {
 "projetos": [
     {
+    "id": 9,
+    "key": "pjt9",
+    "fluxo": "inteligencia-comercial",
+    "slug": "plataforma-inteligencia-comercial-crm-ia-fastapi-react",
+    "titulo": "Plataforma de Inteligência Comercial com IA",
+    "subtitulo": "CRM de leitura sobre o Pipedrive que junta funil, produção e IA numa definição única de métrica",
+    "descricaoCurta": "Funil, produção e IA numa definição única de métrica, atualizada a cada 15 min",
+    "categorias": ["data", "bi", "automacao"],
+    "tecnologias": ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Pipedrive API", "n8n", "LLM (OpenRouter)"],
+    "imagens": [],
+    "status": "em-producao"
+    },
+    {
+    "id": 8,
+    "key": "pjt8",
+    "fluxo": "portao-demos",
+    "slug": "portal-autenticacao-demos-nodejs",
+    "titulo": "Portão Seguro para Demonstrações Comerciais",
+    "subtitulo": "Plataforma que protege as demos comerciais com PIN por demonstração, login Google e precificação integrada",
+    "descricaoCurta": "Todas as demos comerciais atrás de um portão com PIN por demonstração e login Google",
+    "categorias": ["web", "automacao"],
+    "tecnologias": ["Node.js", "Next.js", "Docker", "Nginx", "PostgreSQL"],
+    "imagens": ["/projects/portao-arquitetura-{locale}.svg", "/projects/portao-pin-{locale}.svg", "/projects/portao-painel-{locale}.svg", "/projects/portao-aprovacao-{locale}.svg"],
+    "imagensIlustrativas": true,
+    "status": "em-producao"
+    },
+    {
     "id": 1,
     "key": "pjt1",
     "fluxo": "aprovacao-horas-extras",

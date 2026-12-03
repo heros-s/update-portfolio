@@ -83,7 +83,7 @@ Base 4px; seção 72–88px vertical; container `max-w-[1200px] px-10` (mobile `
 ## 4. Página por página
 
 ### Home
-1. **Abertura:** linha de status `● ativo · 7 fluxos entregues` (mono, verde só no ponto), título grande "Heros Dinão automatiza o trabalho que ninguém deveria fazer à mão.", subtítulo com a stack real em texto. Ao carregar, os três blocos entram em cascata (60ms), uma vez. **Saem:** partículas, typewriter, cards flutuantes.
+1. **Abertura:** linha de status `● ativo · 9 fluxos entregues` (mono, verde só no ponto), título grande "Heros Dinão automatiza o trabalho que ninguém deveria fazer à mão.", subtítulo com a stack real em texto. Ao carregar, os três blocos entram em cascata (60ms), uma vez. **Saem:** partículas, typewriter, cards flutuantes.
 2. **Faixa de logos: sai.** A stack aparece dentro de cada execução.
 3. **Execuções (projetos):** tabela de linhas `status · fluxo · antes → depois · frequência`. Nome do fluxo em mono (`aprovacao-horas-extras`) com o título humano ao lado. Filtros `ToggleGroup` com rótulo `filtro:` em mono; a lista reordena com **AutoAnimate**. Hover = fundo `surface`. Mobile: cada linha vira bloco empilhado.
 4. **Histórico de deploys (assinatura):** painel fixo descrito acima; os diferenciais ("visão de negócio antes de código" etc.) aparecem como notas de commit em sans abaixo de cada deploy. Formação = linha final `▸ próximo deploy: formatura em Sistemas de Informação · 8º semestre em andamento`.
@@ -134,6 +134,8 @@ Não existem prints do processo antigo. O "antes" será **reconstruído** a part
 | pjt5 eNPS | Pilha de 200+ slides em miniatura |
 | pjt6 ESG | Estimativa genérica de distância × trajeto real do Maps |
 | pjt4, pjt7 | Sem comparação (o case não descreve um "antes" visual) |
+| pjt8 Portão de demos | Sem "antes". As figuras do case (diagrama, tela de PIN, painel, fluxo de aprovação) são SVGs feitos à mão, com o rótulo na legenda (`imagensIlustrativas`) e uma versão por idioma (`{locale}` no caminho) |
+| pjt9 Inteligência comercial | Sem figuras até chegarem capturas com dados fictícios |
 
 ---
 
