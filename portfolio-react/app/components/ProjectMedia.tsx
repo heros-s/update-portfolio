@@ -23,6 +23,8 @@ export function ProjectMedia({ imagens, video, titulo, ilustrativas, pendentes }
     const [main, ...rest] = figures
 
     const showPending = process.env.NODE_ENV !== 'production' && pendentes && pendentes.length > 0
+    // Case ainda sem mídia: nada a mostrar, nem o espaço vazio entre cabeçalho e problema.
+    if (!main && !video && !showPending) return null
 
     return (
         <div className="flex flex-col gap-6">
