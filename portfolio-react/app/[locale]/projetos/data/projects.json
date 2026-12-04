@@ -4,6 +4,7 @@
     "id": 9,
     "key": "pjt9",
     "fluxo": "inteligencia-comercial",
+    "contagem": { "de": 67, "para": 89 },
     "slug": "plataforma-inteligencia-comercial-crm-ia-fastapi-react",
     "titulo": "Plataforma de Inteligência Comercial com IA",
     "subtitulo": "CRM de leitura sobre o Pipedrive que junta funil, produção e IA numa definição única de métrica",

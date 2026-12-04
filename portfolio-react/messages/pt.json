@@ -197,9 +197,10 @@
         "title": "Plataforma de Inteligência Comercial com IA",
         "subtitle": "CRM de leitura sobre o Pipedrive que junta funil, produção e IA numa definição única de métrica",
         "run": {
-          "before": "~77 h/mês",
-          "after": "a cada 15 min",
-          "frequency": "contínua"
+          "before": "projeção 67%",
+          "after": "89%",
+          "frequency": "contínua",
+          "countSuffix": "%"
         },
         "category": "dataEngineering",
         "tags": [

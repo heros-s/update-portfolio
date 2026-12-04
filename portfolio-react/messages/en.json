@@ -197,9 +197,10 @@
         "title": "AI-Powered Sales Intelligence Platform",
         "subtitle": "Read-only CRM on top of Pipedrive that unifies pipeline, revenue and AI under a single metric definition",
         "run": {
-          "before": "~77 h/month",
-          "after": "every 15 min",
-          "frequency": "continuous"
+          "before": "forecast 67%",
+          "after": "89%",
+          "frequency": "continuous",
+          "countSuffix": "%"
         },
         "category": "dataEngineering",
         "tags": [
