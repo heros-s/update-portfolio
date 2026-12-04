@@ -223,45 +223,106 @@
         ]
       },
       "pjt1": {
-        "title": "Automação de Aprovação de Horas Extras",
-        "subtitle": "Fluxo n8n + Slack reduzindo 2h/dia de trabalho manual do RH",
-        "run": { "before": "~2 h/dia", "after": "automático", "frequency": "diária" },
+        "title": "Isadora: Assistente de Horas Extras e RH no Google Chat",
+        "subtitle": "Uma assistente virtual que cobra, coleta justificativas, encaminha a decisão ao gestor e informa o RH, tudo dentro do Google Chat, sem planilha e sem chamado.",
+        "run": {
+          "before": "~2 h/dia",
+          "after": "automático",
+          "frequency": "diária"
+        },
         "category": "automation",
         "tags": [
           "n8n",
-          "Slack",
+          "Google Chat",
+          "Apps Script",
           "JavaScript",
-          "APIs"
+          "LLM",
+          "Google Sheets"
         ],
-        "problem": "O RH processava manualmente cerca de 300 registros de horas extras por mês, verificando um a um se os chamados haviam sido abertos e cobrando colaboradores e gestores individualmente. Esse processo consumia aproximadamente 2 horas diárias, limitando a atuação estratégica da equipe.",
-        "solution": "Desenvolvi um fluxo automatizado no n8n que executa diariamente, consumindo o relatório de ponto, identificando colaboradores com horas extras, verificando a existência de tickets correspondentes e enviando mensagens diretas no Slack para colaboradores (quando o chamado não foi aberto) e gestores (quando está pendente de aprovação). O robô possui uma persona própria chamada Isadora, tornando a comunicação mais natural.",
+        "problem": "A gestão de horas extras dependia de cobrança manual: o RH cruzava o relatório de ponto com os pedidos, identificava quem não tinha justificado e ia atrás, um por um. Não havia um processo único de identificar, justificar e aprovar. Quando a empresa trocou de Slack para Google Chat, a primeira versão da automação (que orientava a abrir um chamado) deixou de servir e o processo todo foi redesenhado.",
+        "solution": "A Isadora roda em n8n e conversa com cada pessoa por DM individual no Google Chat, usando cards interativos.",
+        "solutionSteps": [
+          {
+            "title": "Identifica",
+            "text": "Todo dia útil, cruza o ponto importado com o cadastro de profissionais e encontra horas extras sem justificativa."
+          },
+          {
+            "title": "Cobra",
+            "text": "Avisa no chat e envia um card de justificativa. Quem esquece recebe lembrete; se a pendência persiste, o gestor é avisado e o profissional recebe uma cobrança formal por e-mail."
+          },
+          {
+            "title": "Decide",
+            "text": "O gestor recebe um card com os dados e aprova ou pede mais informações. A decisão atualiza a base e notifica o profissional. Se pediu mais informações, a Isadora reenvia o card na próxima varredura."
+          },
+          {
+            "title": "Entende o ponto",
+            "text": "Quando o problema é o ponto incompleto e não a hora extra (almoço não batido, por exemplo), ela não cobra justificativa: orienta o ajuste no sistema de ponto e reavalia depois."
+          },
+          {
+            "title": "Conversa",
+            "text": "O profissional também pode escrever no chat para registrar horas extras ou tirar dúvidas de RH. Um roteador classifica a intenção e um agente responde com base em sete documentos de políticas que o RH mantém, sem tocar no fluxo."
+          },
+          {
+            "title": "Informa o RH",
+            "text": "Relatórios de aprovadas, reprovadas e ajustes de ponto chegam por e-mail, e o RH ainda agenda comunicados automáticos pela mesma assistente."
+          }
+        ],
         "impact": [
-          "Economia de ~2 horas por dia (~10h/semana, ~40h/mês)",
-          "Eliminação quase total do trabalho manual repetitivo",
-          "RH liberado para atividades mais estratégicas",
-          "Processo padronizado com maior confiabilidade",
-          "Maior taxa de resposta dos envolvidos"
+          "Fim da cobrança manual de horas extras pelo RH",
+          "Processo padronizado e rastreável do aviso à decisão do gestor, dentro de uma única ferramenta",
+          "Menos cobrança indevida: autorregistro, elegibilidade e ajuste de ponto evitam cobrar quem não deve",
+          "Gestores e RH com visibilidade automática (aviso diário, pendências semanais e relatórios)",
+          "RH com mais tempo para trabalho estratégico"
         ],
+        "nextSteps": "um dashboard web de RH sobre a mesma base e alertas de inconsistência do ponto via API estão planejados.",
         "techStack": [
           "n8n",
-          "JavaScript",
+          "Google Chat (Workspace Add-on)",
           "Google Sheets",
-          "Slack API",
-          "Sistema de Chamados"
+          "Apps Script",
+          "JavaScript",
+          "LLM via OpenRouter",
+          "Redis",
+          "Gmail"
         ],
         "challenges": [
-          "Desenvolvimento de lógica de fallback para IDs não encontrados",
-          "Formatação dinâmica de mensagens conforme quantidade de horas/minutos",
-          "Normalização e tratamento de dados do relatório de ponto",
-          "Integração entre múltiplos sistemas (ponto, chamados, Slack)"
+          "Workspace Add-on, não a API nativa do Chat: o contrato muda (botões apontam para a URL do webhook, o roteamento usa um parâmetro de ação e as respostas usam um envelope próprio). Confundir os dois causou bugs críticos e virou regra do projeto",
+          "Mensagens só chegam em DM entre humano e app: a solução foi autenticar como o próprio usuário-alvo a cada execução (Domain-Wide Delegation) e criar o DM direto com o app",
+          "Identificadores estáveis: a aba de pendências é uma view de consulta, então a posição da linha mente. Todo vínculo usa card_id ou request_id, e o e-mail identifica a pessoa, porque o nome nem sempre coincide entre os sistemas de ponto e de RH",
+          "IA com segurança e escopo fechado: guardrails, privacidade contra consulta a dados de terceiros e agente que só responde com base nas políticas aprovadas, com mensagem padrão de encaminhamento ao RH quando a informação não consta",
+          "Falhas que não derrubam a varredura: retentativa automática e alertas técnicos separados para dentro e fora do loop, para um erro isolado não parar o lote inteiro"
         ],
         "metrics": {
-          "timeSaved": { "label": "Tempo Economizado", "value": "~2 horas/dia" },
-          "weekly": { "label": "Semanalizado", "value": "~10 horas/semana" },
-          "monthly": { "label": "Mensal", "value": "~40 horas/mês" }
+          "timeSaved": {
+            "label": "Tempo Economizado",
+            "value": "~2 horas/dia"
+          },
+          "weekly": {
+            "label": "Semanalizado",
+            "value": "~10 horas/semana"
+          },
+          "monthly": {
+            "label": "Mensal",
+            "value": "~40 horas/mês"
+          },
+          "workflows": {
+            "label": "Orquestração",
+            "value": "6 workflows + 1 script coordenados"
+          },
+          "conversational": {
+            "label": "Camada conversacional",
+            "value": "5 intenções e 7 bases de conhecimento"
+          },
+          "reports": {
+            "label": "Relatórios automáticos",
+            "value": "3 relatórios + aviso diário aos gestores"
+          }
         },
-        "categories": ["Automação", "Engenharia de Dados"],
-        "funFact": "Esse foi o primeiro projeto de automação com persona implementado na empresa, utilizando um agente que interage como uma colaboradora real."
+        "categories": [
+          "Automação",
+          "Engenharia de Dados"
+        ],
+        "funFact": "Foi o primeiro projeto de automação com persona na empresa: a Isadora conversa como uma colega, com nome, tom e lema próprios (\"Tech, but people first\")."
       },
       "pjt2": {
         "title": "Dashboard Financeiro para Análise de Performance",
@@ -731,6 +792,7 @@
     "metrics": "métricas",
     "figure": "fig.",
     "nextRun": "próxima execução",
+    "nextSteps": "próximos passos",
     "readingProgress": "progresso de leitura"
   }
 }

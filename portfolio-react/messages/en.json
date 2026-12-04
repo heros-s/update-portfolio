@@ -223,45 +223,106 @@
         ]
       },
       "pjt1": {
-        "title": "HR Overtime Automation — n8n + Slack",
-        "subtitle": "Eliminated 2h/day of manual HR work with an AI-powered workflow bot",
-        "run": { "before": "~2 h/day", "after": "automated", "frequency": "daily" },
+        "title": "Isadora: HR Overtime Assistant on Google Chat",
+        "subtitle": "A virtual assistant that follows up on overtime, collects justifications, routes the decision to managers and keeps HR informed, all inside Google Chat, with no spreadsheet and no ticket.",
+        "run": {
+          "before": "~2 h/day",
+          "after": "automated",
+          "frequency": "daily"
+        },
         "category": "automation",
         "tags": [
           "n8n",
-          "Slack",
+          "Google Chat",
+          "Apps Script",
           "JavaScript",
-          "APIs"
+          "LLM",
+          "Google Sheets"
         ],
-        "problem": "HR manually processed around 300 overtime records per month, checking each one to verify if tickets had been opened and individually following up with employees and managers. This process consumed approximately 2 hours daily, limiting the team's strategic activities.",
-        "solution": "I developed an automated workflow in n8n that runs daily, consuming the time tracking report, identifying employees with overtime, verifying the existence of corresponding tickets, and sending direct messages via Slack to employees (when ticket wasn't opened) and managers (when pending approval). The bot has its own persona named Isadora, making communication more natural.",
+        "problem": "Overtime management relied on manual follow-up: HR cross-checked the time-tracking report against requests, found who had not justified, and chased people one by one. There was no single process to identify, justify and approve. When the company moved from Slack to Google Chat, the first version of the automation (which told people to open a ticket) no longer fit, and the whole process was redesigned.",
+        "solution": "Isadora runs on n8n and talks to each person through a one-on-one DM in Google Chat, using interactive cards.",
+        "solutionSteps": [
+          {
+            "title": "Detect",
+            "text": "Every business day it cross-checks imported time-tracking data against the employee directory and finds overtime without a justification."
+          },
+          {
+            "title": "Follow up",
+            "text": "It messages the person and sends a justification card. Reminders go out if they forget; if the pending item persists, the manager is notified and the employee gets a formal email."
+          },
+          {
+            "title": "Decide",
+            "text": "The manager gets a card and either approves or asks for more information. The decision updates the data and notifies the employee. If more information was requested, the card is resent on the next scan."
+          },
+          {
+            "title": "Understand the time sheet",
+            "text": "When the real issue is an incomplete time sheet rather than overtime (for example, a missing lunch punch), it does not ask for a justification: it guides the adjustment in the time-tracking system and re-evaluates later."
+          },
+          {
+            "title": "Converse",
+            "text": "People can also message the assistant to log overtime or ask HR questions. A router classifies intent and an agent answers from seven policy documents that HR maintains without touching the workflow."
+          },
+          {
+            "title": "Inform HR",
+            "text": "Reports on approved, rejected and time-sheet adjustments arrive by email, and HR can schedule automated announcements through the same assistant."
+          }
+        ],
         "impact": [
-          "Saved ~2 hours per day (~10h/week, ~40h/month)",
-          "Almost complete elimination of repetitive manual work",
-          "HR freed up for more strategic activities",
-          "Standardized process with higher reliability",
-          "Increased response rate from involved parties"
+          "End of manual overtime follow-up by HR",
+          "A standardized, traceable process from the first notice to the manager's decision, inside one tool",
+          "Fewer wrong reminders: self-logged requests, eligibility rules and time-sheet adjustments keep it from chasing the wrong people",
+          "Automatic visibility for managers and HR (daily digest, weekly pending items and reports)",
+          "More time for strategic HR work"
         ],
+        "nextSteps": "a web HR dashboard on the same data and API-based alerts for time-sheet inconsistencies are planned.",
         "techStack": [
           "n8n",
-          "JavaScript",
+          "Google Chat (Workspace Add-on)",
           "Google Sheets",
-          "Slack API",
-          "Ticketing System"
+          "Apps Script",
+          "JavaScript",
+          "LLM via OpenRouter",
+          "Redis",
+          "Gmail"
         ],
         "challenges": [
-          "Development of fallback logic for missing IDs",
-          "Dynamic message formatting based on hours/minutes quantity",
-          "Data normalization and treatment from time tracking reports",
-          "Integration between multiple systems (time tracking, tickets, Slack)"
+          "Workspace Add-on, not the native Chat API: the contract differs (buttons point to the webhook URL, routing uses an action parameter and replies use a dedicated envelope). Mixing them caused critical bugs and became a project rule",
+          "Messages only arrive in human-to-app DMs: the fix was to authenticate as the target user on each run (Domain-Wide Delegation) and create the DM directly with the app",
+          "Stable identifiers: the pending tab is a query view, so row position lies. Every link uses card_id or request_id, and email identifies people because names do not always match across the time-tracking and HR systems",
+          "Safe, scoped AI: guardrails, privacy against queries about other people's data, and an agent that only answers from approved policies, with a standard hand-off message to HR when the answer is not documented",
+          "Failures that do not stop the scan: automatic retries and separate technical alerts inside and outside the loop, so one isolated error does not halt the whole batch"
         ],
         "metrics": {
-          "timeSaved": { "label": "Time Saved", "value": "~2 hours/day" },
-          "weekly": { "label": "Weekly", "value": "~10 hours/week" },
-          "monthly": { "label": "Monthly", "value": "~40 hours/month" }
+          "timeSaved": {
+            "label": "Time Saved",
+            "value": "~2 hours/day"
+          },
+          "weekly": {
+            "label": "Weekly",
+            "value": "~10 hours/week"
+          },
+          "monthly": {
+            "label": "Monthly",
+            "value": "~40 hours/month"
+          },
+          "workflows": {
+            "label": "Orchestration",
+            "value": "6 workflows + 1 script coordinated"
+          },
+          "conversational": {
+            "label": "Conversational layer",
+            "value": "5 intents and 7 knowledge bases"
+          },
+          "reports": {
+            "label": "Automated reports",
+            "value": "3 reports + a daily manager digest"
+          }
         },
-        "categories": ["Automation", "Data Engineering"],
-        "funFact": "This was the first automation project with a persona implemented at the company, using an agent that interacts as a real employee."
+        "categories": [
+          "Automation",
+          "Data Engineering"
+        ],
+        "funFact": "It was the company's first automation project with a persona: Isadora talks like a colleague, with her own name, tone and motto (\"Tech, but people first\")."
       },
       "pjt2": {
         "title": "Financial Performance Dashboard — Power BI",
@@ -731,6 +792,7 @@
     "metrics": "metrics",
     "figure": "fig.",
     "nextRun": "next run",
+    "nextSteps": "next steps",
     "readingProgress": "reading progress"
   }
 }

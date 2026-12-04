@@ -19,11 +19,30 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const title = t(`${pKey}.title`)
   const subtitle = t(`${pKey}.subtitle`)
 
+  const url = `${siteUrl}/${locale}/projetos/${slug}`
+  const ogImage = locale === 'en' ? '/og-image-en.png' : '/og-image.png'
+
   return {
     title,
     description: subtitle,
+    // Sem isto a página herdaria título e descrição genéricos do site no card de compartilhamento.
+    openGraph: {
+      title,
+      description: subtitle,
+      url,
+      type: 'article',
+      siteName: 'Heros Dinão Portfolio',
+      locale: locale === 'en' ? 'en_US' : 'pt_BR',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: subtitle,
+      images: [ogImage],
+    },
     alternates: {
-      canonical: `${siteUrl}/${locale}/projetos/${slug}`,
+      canonical: url,
       languages: {
         'pt': `${siteUrl}/pt/projetos/${slug}`,
         'en': `${siteUrl}/en/projetos/${slug}`,

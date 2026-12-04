@@ -128,7 +128,7 @@ Não existem prints do processo antigo. O "antes" será **reconstruído** a part
 
 | Projeto | Antes reconstruído |
 |---|---|
-| pjt1 Horas extras | Planilha de ponto com ~300 linhas e colunas "chamado aberto?" preenchidas à mão + lista de DMs de cobrança manual |
+| pjt1 Isadora (horas extras) | Planilha de ponto com ~300 linhas e colunas "justificativa" e "situação" conferidas à mão. A figura do case é o diagrama do fluxo da V2 em SVG, uma versão por idioma |
 | pjt2 Financeiro | Excel bruto: abas soltas, células amarelas de consolidação manual |
 | pjt3 Mailing | Checklist manual de um ciclo de 15–20 min (baixar, tratar, subir via SFTP), repetido de hora em hora |
 | pjt5 eNPS | Pilha de 200+ slides em miniatura |
