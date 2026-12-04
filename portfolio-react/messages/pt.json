@@ -52,7 +52,7 @@
         "title": "Monitor de Limite de Crédito de Clientes",
         "subtitle": "Cruza o faturamento do mês com o limite contratado de cada cliente e avisa o comercial antes do estouro",
         "run": {
-          "before": "conferência manual",
+          "before": "~1 h a cada 3 dias",
           "after": "alerta diário em 2 níveis",
           "frequency": "diária"
         },
@@ -64,7 +64,7 @@
           "Gmail API",
           "Google Chat"
         ],
-        "problem": "O consumo dos clientes vinha da planilha diária de produção e o limite de crédito ficava em outra planilha, mantida pelo financeiro. Para saber se alguém estava perto do teto, era preciso cruzar as duas à mão, e os nomes não batiam: a empresa que aparece na produção nem sempre tem o mesmo nome do cliente no cadastro de limite. Na prática, o estouro era descoberto depois que já tinha acontecido.",
+        "problem": "O consumo dos clientes vinha da planilha diária de produção e o limite de crédito ficava em outra planilha, mantida pelo financeiro. Para saber se alguém estava perto do teto, era preciso cruzar as duas à mão, e os nomes não batiam: a empresa que aparece na produção nem sempre tem o mesmo nome do cliente no cadastro de limite. Na prática, o estouro era descoberto depois que já tinha acontecido. O acompanhamento do faturamento dos clientes levava cerca de 1 hora a cada 3 dias.",
         "solution": "Um workflow n8n roda todo dia, procura o arquivo de produção mais recente (volta até 7 dias se o do dia ainda não foi gerado), soma o faturamento do mês por empresa e cruza com o limite autorizado através de uma tabela de mapeamento empresa → cliente. Cada cliente é classificado em dois níveis: aviso a partir de 90% do limite e crítico a partir de 100%. O aviso vai para o gerente comercial responsável com recomendação de contato preventivo; o crítico pede o bloqueio da plataforma, com o financeiro em cópia. Cada alerta enviado fica registrado numa aba de histórico, então ninguém recebe o mesmo alerta duas vezes no mês. Empresas que faturaram mas não estão mapeadas são listadas numa única mensagem no Google Chat.",
         "techStack": [
           "n8n",
@@ -85,6 +85,7 @@
           "Alerta consolidado de clientes sem mapeamento para manter a tabela em dia"
         ],
         "impact": [
+          "Fim do acompanhamento manual que tomava ~1 h a cada 3 dias",
           "O comercial fica sabendo do risco com 90% do limite, não depois do estouro",
           "Pedido de bloqueio padronizado, com cliente, limite, consumo e percentual no mesmo e-mail",
           "Zero alerta duplicado no mês, graças ao histórico na planilha",
@@ -92,6 +93,10 @@
           "Nenhum alerta sai com dado de mês errado"
         ],
         "metrics": {
+          "timeSaved": {
+            "label": "Tempo economizado",
+            "value": "~1 h a cada 3 dias de acompanhamento manual"
+          },
           "frequency": {
             "label": "Frequência",
             "value": "1 checagem/dia"
@@ -116,7 +121,7 @@
         "title": "Automação do Funil Comercial no Pipedrive",
         "subtitle": "Cadência de prospecção, avanço de etapa, importação de leads e ganho/perda parcial, tudo disparado por eventos do CRM",
         "run": {
-          "before": "tarefas à mão",
+          "before": "1 h+/dia útil",
           "after": "9 tarefas automáticas",
           "frequency": "contínua"
         },
@@ -128,7 +133,7 @@
           "JavaScript",
           "Google Chat"
         ],
-        "problem": "O time de pré-vendas seguia uma cadência fixa de contatos (LinkedIn, WhatsApp, e-mail, ligação), mas cada tarefa era criada à mão em cada negócio, e o avanço de etapa dependia de alguém lembrar de mover o card. Listas de leads compradas chegavam em planilha e eram cadastradas uma a uma. No funil comercial, quando o cliente fechava só parte dos produtos de uma proposta, o vendedor precisava desmembrar o negócio manualmente para não perder o histórico do que ficou em negociação.",
+        "problem": "O time de pré-vendas seguia uma cadência fixa de contatos (LinkedIn, WhatsApp, e-mail, ligação), mas cada tarefa era criada à mão em cada negócio, e o avanço de etapa dependia de alguém lembrar de mover o card. O SDR gastava pelo menos 1 hora por dia útil só criando atividades e movendo negócios no funil. Listas de leads compradas chegavam em planilha e eram cadastradas uma a uma. No funil comercial, quando o cliente fechava só parte dos produtos de uma proposta, o vendedor precisava desmembrar o negócio manualmente para não perder o histórico do que ficou em negociação.",
         "solution": "Um conjunto de workflows n8n ligados aos webhooks do Pipedrive. Quando um negócio entra no funil de pré-vendas, as três primeiras tarefas da cadência são criadas com data relativa à criação; cada mudança de etapa cria o bloco seguinte. Quando todas as tarefas de uma etapa são concluídas, o negócio avança sozinho. Um formulário recebe a planilha de leads, agrupa os contatos por empresa e cria organização, pessoas, negócio e tarefas via API. No funil comercial, ao marcar um negócio como ganho ou perdido com alguns produtos desativados, o fluxo cria um negócio de continuação só com o que segue em negociação, mantém a rastreabilidade até o negócio de origem e avisa o time no Google Chat.",
         "techStack": [
           "n8n",
@@ -149,6 +154,8 @@
           "Logs de erro por e-mail e mensagens de sucesso e impedimento no Google Chat"
         ],
         "impact": [
+          "Pelo menos 1 h por dia útil devolvida ao SDR, que deixou de criar atividades e mover negócios à mão",
+          "US$ 240/mês a menos: os recursos construídos no fluxo só viriam nativamente com um upgrade do plano do Pipedrive",
           "Nenhuma tarefa da cadência depende de alguém lembrar de criar",
           "O funil de pré-vendas anda sozinho conforme as tarefas são concluídas",
           "Lista de leads vira negócios prontos para trabalhar em um envio de formulário",
@@ -156,6 +163,14 @@
           "Etiqueta de modalidade (Up, Cross, Novas Marcas) correta em cada negócio, o que melhora os relatórios de funil"
         ],
         "metrics": {
+          "timeSaved": {
+            "label": "Tempo economizado",
+            "value": "Pelo menos 1 h por dia útil do SDR"
+          },
+          "costAvoided": {
+            "label": "Custo evitado",
+            "value": "US$ 240/mês (upgrade de plano do Pipedrive)"
+          },
           "tasks": {
             "label": "Tarefas automáticas por negócio",
             "value": "9"
@@ -222,8 +237,10 @@
         ],
         "impact": [
           "Uma definição por métrica: tela, relatório e IA chamam a mesma função",
-          "Relatórios mensal e semanal gerados em PPTX a partir da base, sem montagem manual",
-          "Produção do mês acompanhada dia a dia, até D-1, em vez de esperar o fechamento",
+          "Comerciais deixaram de registrar seus números em planilha",
+          "Apresentações em PPTX geradas com um clique, em vez de pelo menos 4 h por semana montando slides",
+          "Produção diária automatizada: a precisão da projeção de fechamento do mês subiu de 67% para 89%",
+          "Menos chance de erro: sem exportação manual de relatórios nem consolidação numa planilha única",
           "Etapa e previsão por produto registradas sem sair do CRM",
           "IA que cita a fonte de cada número e não envia dado de cliente identificado",
           "As 8 telas do antigo painel de Power BI reconstruídas, com o menu reduzido de 22 para 11 itens",
@@ -235,8 +252,16 @@
             "value": "~0,5 h/dia por pessoa · ~77 h/mês no time (7 usuários ativos × 22 dias)"
           },
           "reports": {
-            "label": "Relatórios automáticos",
-            "value": "~12 h/mês a menos montando apresentações"
+            "label": "Apresentações automáticas",
+            "value": "Pelo menos 4 h/semana a menos montando PPTX (agora um clique)"
+          },
+          "forecast": {
+            "label": "Precisão da projeção mensal",
+            "value": "67% → 89%"
+          },
+          "dailyRevenue": {
+            "label": "Produção diária",
+            "value": "Pelo menos 2 h por dia útil a menos para montar e analisar a projeção"
           },
           "payback": {
             "label": "Payback",

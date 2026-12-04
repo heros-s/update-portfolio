@@ -52,7 +52,7 @@
         "title": "Client Credit Limit Monitor",
         "subtitle": "Matches each client's monthly billing against its contracted limit and warns the account manager before it runs out",
         "run": {
-          "before": "manual check",
+          "before": "~1 h every 3 days",
           "after": "daily 2-level alert",
           "frequency": "daily"
         },
@@ -64,7 +64,7 @@
           "Gmail API",
           "Google Chat"
         ],
-        "problem": "Client usage lived in the daily production spreadsheet and credit limits lived in another sheet kept by finance. Checking who was close to the limit meant matching both by hand, and company names didn't line up between them. Overruns were found after the fact.",
+        "problem": "Client usage lived in the daily production spreadsheet and credit limits lived in another sheet kept by finance. Checking who was close to the limit meant matching both by hand, and company names didn't line up between them. Overruns were found after the fact. Keeping track of client billing took about 1 hour every 3 days.",
         "solution": "A daily n8n workflow finds the latest production file (looking back up to 7 days), sums monthly billing per company and matches it to the approved limit through a company → client mapping table. Clients get a warning at 90% and a critical alert at 100%. Warnings go to the account manager with a recommendation to reach out early; critical alerts request a platform block with finance in copy. Every alert is logged, so no one gets the same alert twice in a month. Unmapped companies are listed in one Google Chat message.",
         "techStack": [
           "n8n",
@@ -85,6 +85,7 @@
           "A consolidated alert for unmapped clients to keep the mapping table up to date"
         ],
         "impact": [
+          "No more manual tracking that took ~1 h every 3 days",
           "Account managers hear about the risk at 90% of the limit, not after the overrun",
           "Standardized block request, with client, limit, usage and percentage in the same email",
           "Zero duplicate alerts in a month, thanks to the history kept in the spreadsheet",
@@ -92,6 +93,10 @@
           "No alert ever goes out with data from the wrong month"
         ],
         "metrics": {
+          "timeSaved": {
+            "label": "Time saved",
+            "value": "~1 h every 3 days of manual tracking"
+          },
           "frequency": {
             "label": "Frequency",
             "value": "1 check/day"
@@ -116,7 +121,7 @@
         "title": "Sales Funnel Automation on Pipedrive",
         "subtitle": "Prospecting cadence, stage progression, lead import and partial win/loss, all triggered by CRM events",
         "run": {
-          "before": "tasks by hand",
+          "before": "1 h+/workday",
           "after": "9 automatic tasks",
           "frequency": "continuous"
         },
@@ -128,7 +133,7 @@
           "JavaScript",
           "Google Chat"
         ],
-        "problem": "The pre-sales team followed a fixed contact cadence (LinkedIn, WhatsApp, email, call), but every task was created by hand on every deal, and stage changes depended on someone remembering to move the card. Purchased lead lists arrived as spreadsheets and were entered one by one. When a client closed only part of a proposal, the rep had to split the deal manually to keep the history of what was still being negotiated.",
+        "problem": "The pre-sales team followed a fixed contact cadence (LinkedIn, WhatsApp, email, call), but every task was created by hand on every deal, and stage changes depended on someone remembering to move the card. The SDR spent at least 1 hour every workday just creating activities and moving deals through the funnel. Purchased lead lists arrived as spreadsheets and were entered one by one. When a client closed only part of a proposal, the rep had to split the deal manually to keep the history of what was still being negotiated.",
         "solution": "A set of n8n workflows wired to Pipedrive webhooks. New pre-sales deals get the first three cadence tasks, dated relative to creation; each stage change creates the next block; once all tasks in a stage are done the deal moves forward on its own. A form takes the lead spreadsheet, groups contacts by company and creates organizations, people, deals and tasks through the API. In the sales funnel, a deal marked won or lost with some products disabled spawns a follow-up deal with only what is still being negotiated, linked back to the original, and the team is notified in Google Chat.",
         "techStack": [
           "n8n",
@@ -149,6 +154,8 @@
           "Error logs by email and success and blocker messages in Google Chat"
         ],
         "impact": [
+          "At least 1 h per workday handed back to the SDR, who no longer creates activities or moves deals by hand",
+          "US$ 240/month saved: the features built in the flow would only come natively with a Pipedrive plan upgrade",
           "No cadence task depends on someone remembering to create it",
           "The pre-sales funnel moves on its own as tasks are completed",
           "A lead list becomes deals ready to work with a single form submission",
@@ -156,6 +163,14 @@
           "The right deal-type label (Up, Cross, New Brands) on every deal, which improves funnel reports"
         ],
         "metrics": {
+          "timeSaved": {
+            "label": "Time saved",
+            "value": "At least 1 h per SDR workday"
+          },
+          "costAvoided": {
+            "label": "Cost avoided",
+            "value": "US$ 240/month (Pipedrive plan upgrade)"
+          },
           "tasks": {
             "label": "Automatic tasks per deal",
             "value": "9"
@@ -222,8 +237,10 @@
         ],
         "impact": [
           "One definition per metric: screens, reports and AI call the same function",
-          "Monthly and weekly reports generated as PPTX from the database, with no manual assembly",
-          "Monthly revenue tracked day by day, up to D-1, instead of waiting for the month to close",
+          "Salespeople no longer log their numbers in spreadsheets",
+          "PPTX presentations generated in one click, instead of at least 4 h a week building slides",
+          "Daily revenue automated: month-end forecast accuracy went from 67% to 89%",
+          "Fewer chances of error: no manual report exports or consolidation into a single spreadsheet",
           "Stage and forecast per product recorded without leaving the CRM",
           "AI that cites the source of every number and never sends identifiable client data",
           "All 8 screens of the old Power BI dashboard rebuilt, with the menu cut from 22 to 11 items",
@@ -235,8 +252,16 @@
             "value": "~0.5 h/day per person · ~77 h/month across the team (7 active users × 22 days)"
           },
           "reports": {
-            "label": "Automated reports",
-            "value": "~12 h/month less spent building presentations"
+            "label": "Automated presentations",
+            "value": "At least 4 h/week less building PPTX (now one click)"
+          },
+          "forecast": {
+            "label": "Monthly forecast accuracy",
+            "value": "67% → 89%"
+          },
+          "dailyRevenue": {
+            "label": "Daily revenue",
+            "value": "At least 2 h per workday less to build and analyze the forecast"
           },
           "payback": {
             "label": "Payback",
