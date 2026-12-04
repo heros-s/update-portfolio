@@ -10,7 +10,7 @@ const METRICS = [
     { value: '~40 h', unitKey: 'metrics.metric1Unit', labelKey: 'metrics.metric1' },
     { value: 'até 27%', valueEn: 'up to 27%', labelKey: 'metrics.metric2' },
     { value: '150+', labelKey: 'metrics.metric3' },
-    { value: '9', labelKey: 'metrics.metric4' },
+    { value: '11', labelKey: 'metrics.metric4' },
 ] as const
 
 const STACK = ['power bi', 'n8n', 'python', 'postgresql', 'azure', 'apps script', 'javascript', 'next.js']

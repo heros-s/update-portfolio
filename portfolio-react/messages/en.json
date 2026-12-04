@@ -14,7 +14,7 @@
   },
   "hero": {
     "status": "available for freelance work",
-    "shipped": "9 projects shipped since Jul 2024",
+    "shipped": "11 projects shipped since Jul 2024",
     "headline": "I automate the work nobody should be doing by hand.",
     "subtitle": "Business Analytics & Automation in Curitiba, Brazil. Workflows in n8n and Python, Power BI dashboards and AI agents in Slack.",
     "ctaPrimary": "View projects",
@@ -48,13 +48,159 @@
     },
     "viewCase": "View full case →",
     "items": {
+      "pjt10": {
+        "title": "Client Credit Limit Monitor",
+        "subtitle": "Matches each client's monthly billing against its contracted limit and warns the account manager before it runs out",
+        "run": {
+          "before": "~1 h every 3 days",
+          "after": "daily 2-level alert",
+          "frequency": "daily"
+        },
+        "category": "automation",
+        "tags": [
+          "n8n",
+          "JavaScript",
+          "Google Sheets",
+          "Gmail API",
+          "Google Chat"
+        ],
+        "problem": "Client usage lived in the daily production spreadsheet and credit limits lived in another sheet kept by finance. Checking who was close to the limit meant matching both by hand, and company names didn't line up between them. Overruns were found after the fact. Keeping track of client billing took about 1 hour every 3 days.",
+        "solution": "A daily n8n workflow finds the latest production file (looking back up to 7 days), sums monthly billing per company and matches it to the approved limit through a company → client mapping table. Clients get a warning at 90% and a critical alert at 100%. Warnings go to the account manager with a recommendation to reach out early; critical alerts request a platform block with finance in copy. Every alert is logged, so no one gets the same alert twice in a month. Unmapped companies are listed in one Google Chat message.",
+        "techStack": [
+          "n8n",
+          "JavaScript (Code nodes)",
+          "Google Sheets",
+          "n8n Data Table",
+          "Gmail API",
+          "Google Chat API",
+          ".xlsm parsing"
+        ],
+        "myRole": [
+          "End-to-end flow design, from reading the file to logging the alert",
+          "Lookup of the latest production file within a 7-day window, reading the date from the file name",
+          "Safety lock: if the latest file is not from the current month, the flow stops without sending anything",
+          "Two-level classification logic and deduplication by client, alert type and month",
+          "Email routing to the client's account manager, with finance as the fallback",
+          "HTML templates for the warning (yellow) and critical (red) emails, with a usage bar",
+          "A consolidated alert for unmapped clients to keep the mapping table up to date"
+        ],
+        "impact": [
+          "No more manual tracking that took ~1 h every 3 days",
+          "Account managers hear about the risk at 90% of the limit, not after the overrun",
+          "Standardized block request, with client, limit, usage and percentage in the same email",
+          "Zero duplicate alerts in a month, thanks to the history kept in the spreadsheet",
+          "New unmapped clients surface on their own instead of slipping through",
+          "No alert ever goes out with data from the wrong month"
+        ],
+        "metrics": {
+          "timeSaved": {
+            "label": "Time saved",
+            "value": "~1 h every 3 days of manual tracking"
+          },
+          "frequency": {
+            "label": "Frequency",
+            "value": "1 check/day"
+          },
+          "levels": {
+            "label": "Alert levels",
+            "value": "2 (90% and 100%)"
+          }
+        },
+        "challenges": [
+          "The file-reading node does not pass through the input item's fields; the file date had to be recovered from the binary's name or through pairedItem",
+          "The Gmail node replaces the item's JSON with the API response; the alert data is pulled from the previous node before writing the history",
+          "Spreadsheet dates arrive in three formats (Date, Excel serial, text); one function normalizes them all to YYYY-MM before comparing",
+          "Account manager names vary in accents and spacing; they are normalized before looking up the email"
+        ],
+        "funFact": "The flow would rather send nothing than send something wrong: on the first day of the month, if the new production file is not out yet, it simply stops and explains why in the log.",
+        "categories": [
+          "Automation"
+        ]
+      },
+      "pjt11": {
+        "title": "Sales Funnel Automation on Pipedrive",
+        "subtitle": "Prospecting cadence, stage progression, lead import and partial win/loss, all triggered by CRM events",
+        "run": {
+          "before": "1 h+/workday",
+          "after": "9 automatic tasks",
+          "frequency": "continuous"
+        },
+        "category": "automation",
+        "tags": [
+          "n8n",
+          "Pipedrive API",
+          "Webhooks",
+          "JavaScript",
+          "Google Chat"
+        ],
+        "problem": "The pre-sales team followed a fixed contact cadence (LinkedIn, WhatsApp, email, call), but every task was created by hand on every deal, and stage changes depended on someone remembering to move the card. The SDR spent at least 1 hour every workday just creating activities and moving deals through the funnel. Purchased lead lists arrived as spreadsheets and were entered one by one. When a client closed only part of a proposal, the rep had to split the deal manually to keep the history of what was still being negotiated.",
+        "solution": "A set of n8n workflows wired to Pipedrive webhooks. New pre-sales deals get the first three cadence tasks, dated relative to creation; each stage change creates the next block; once all tasks in a stage are done the deal moves forward on its own. A form takes the lead spreadsheet, groups contacts by company and creates organizations, people, deals and tasks through the API. In the sales funnel, a deal marked won or lost with some products disabled spawns a follow-up deal with only what is still being negotiated, linked back to the original, and the team is notified in Google Chat.",
+        "techStack": [
+          "n8n",
+          "Pipedrive API (v1 and v2)",
+          "Webhooks",
+          "n8n Form Trigger",
+          "JavaScript",
+          "Google Chat",
+          "Gmail"
+        ],
+        "myRole": [
+          "A 9-task cadence in 3 blocks (D1 to D13), with dates calculated in the São Paulo time zone",
+          "Automatic stage progression once a deal has no pending tasks left",
+          "Import form: grouping by CNPJ (company tax ID, normalized to 14 digits), domain or name, multiple phone numbers split apart, owner chosen on submit",
+          "Creation of the organization, main contact, participants and each participant's tasks, with pauses and retries to respect the API rate limit",
+          "Partial win and loss flow: splitting product lines, a follow-up deal with the stage suggested by the internal platform, labels by deal type and traceability fields (root deal and negotiation start)",
+          "Moving notes and open activities to the follow-up deal",
+          "Error logs by email and success and blocker messages in Google Chat"
+        ],
+        "impact": [
+          "At least 1 h per workday handed back to the SDR, who no longer creates activities or moves deals by hand",
+          "US$ 240/month saved: the features built in the flow would only come natively with a Pipedrive plan upgrade",
+          "No cadence task depends on someone remembering to create it",
+          "The pre-sales funnel moves on its own as tasks are completed",
+          "A lead list becomes deals ready to work with a single form submission",
+          "Partial wins recorded without losing what is still being negotiated, with history linked to the original deal",
+          "The right deal-type label (Up, Cross, New Brands) on every deal, which improves funnel reports"
+        ],
+        "metrics": {
+          "timeSaved": {
+            "label": "Time saved",
+            "value": "At least 1 h per SDR workday"
+          },
+          "costAvoided": {
+            "label": "Cost avoided",
+            "value": "US$ 240/month (Pipedrive plan upgrade)"
+          },
+          "tasks": {
+            "label": "Automatic tasks per deal",
+            "value": "9"
+          },
+          "flows": {
+            "label": "Event-driven flows",
+            "value": "4 (cadence, stage, import, partial win/loss)"
+          }
+        },
+        "challenges": [
+          "Pipedrive API rate limits: retries (5x, 3 s), pauses between items and batches of 1 request every 500 ms",
+          "Pipedrive webhooks arrive in two formats (v1 and v2); the pre-filter accepts both and only continues when the status has just changed to won or lost",
+          "Subscription features are not available on the current plan; billing fields are stripped from copied lines to avoid a 403 error",
+          "Excel stores the CNPJ as a number and drops leading zeros; it is normalized before grouping",
+          "The call to the internal platform is fault-tolerant: if it is down, the follow-up deal is still created and the Chat notice says what to check"
+        ],
+        "funFact": "The flow checks the win twice, once from the webhook and again straight from the API, before touching any deal.",
+        "categories": [
+          "Automation",
+          "Data Engineering"
+        ]
+      },
       "pjt9": {
         "title": "AI-Powered Sales Intelligence Platform",
         "subtitle": "Read-only CRM on top of Pipedrive that unifies pipeline, revenue and AI under a single metric definition",
         "run": {
-          "before": "~77 h/month",
-          "after": "every 15 min",
-          "frequency": "continuous"
+          "before": "forecast 67%",
+          "after": "89%",
+          "frequency": "continuous",
+          "countSuffix": "%"
         },
         "category": "dataEngineering",
         "tags": [
@@ -92,8 +238,10 @@
         ],
         "impact": [
           "One definition per metric: screens, reports and AI call the same function",
-          "Monthly and weekly reports generated as PPTX from the database, with no manual assembly",
-          "Monthly revenue tracked day by day, up to D-1, instead of waiting for the month to close",
+          "Salespeople no longer log their numbers in spreadsheets",
+          "PPTX presentations generated in one click, instead of at least 4 h a week building slides",
+          "Daily revenue automated: month-end forecast accuracy went from 67% to 89%",
+          "Fewer chances of error: no manual report exports or consolidation into a single spreadsheet",
           "Stage and forecast per product recorded without leaving the CRM",
           "AI that cites the source of every number and never sends identifiable client data",
           "All 8 screens of the old Power BI dashboard rebuilt, with the menu cut from 22 to 11 items",
@@ -105,8 +253,16 @@
             "value": "~0.5 h/day per person · ~77 h/month across the team (7 active users × 22 days)"
           },
           "reports": {
-            "label": "Automated reports",
-            "value": "~12 h/month less spent building presentations"
+            "label": "Automated presentations",
+            "value": "At least 4 h/week less building PPTX (now one click)"
+          },
+          "forecast": {
+            "label": "Monthly forecast accuracy",
+            "value": "67% → 89%"
+          },
+          "dailyRevenue": {
+            "label": "Daily revenue",
+            "value": "At least 2 h per workday less to build and analyze the forecast"
           },
           "payback": {
             "label": "Payback",
@@ -634,7 +790,7 @@
         "exp0": {
           "title": "Corporate Intelligence Analyst I",
           "company": "PGMais • Jul/2026 – Present",
-          "description": "Built an n8n automation that monitors client billing against their credit limits. The 80/20 analysis done along the way revealed that many of the highest-billing accounts had no active control at all — something that hadn't been mapped before. I also run year-over-year comparisons of the Cross Sell and New Brands funnels, combining Pipedrive sales data with production data to support the board."
+          "description": "Built <monitor>an n8n automation that monitors client billing against their credit limits</monitor>. The 80/20 analysis done along the way revealed that many of the highest-billing accounts had no active control at all — something that hadn't been mapped before. I also run year-over-year comparisons of the Cross Sell and New Brands funnels, combining Pipedrive sales data with production data to support the board."
         },
         "exp1": {
           "title": "Business Analytics — Corporate Intelligence",

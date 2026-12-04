@@ -4,6 +4,7 @@
     "id": 9,
     "key": "pjt9",
     "fluxo": "inteligencia-comercial",
+    "contagem": { "de": 67, "para": 89 },
     "slug": "plataforma-inteligencia-comercial-crm-ia-fastapi-react",
     "titulo": "Plataforma de Inteligência Comercial com IA",
     "subtitulo": "CRM de leitura sobre o Pipedrive que junta funil, produção e IA numa definição única de métrica",
@@ -53,6 +54,34 @@
         "vídeo curto da execução da V2 (opcional, substitui o vídeo da V1)"
     ],
     "status": "producao"
+    },
+    {
+    "id": 10,
+    "key": "pjt10",
+    "fluxo": "monitor-limite-credito",
+    "slug": "monitor-limite-credito-clientes-n8n",
+    "titulo": "Monitor de Limite de Crédito de Clientes",
+    "subtitulo": "Cruza o faturamento do mês com o limite contratado de cada cliente e avisa o comercial antes do estouro",
+    "descricaoCurta": "Alerta diário em dois níveis antes de o cliente estourar o limite de crédito",
+    "categorias": ["automacao"],
+    "tecnologias": ["n8n", "JavaScript", "Google Sheets", "Gmail API", "Google Chat", "Excel (xlsm)"],
+    "imagens": [],
+    "midiaPendente": ["fig. 1: print do canvas do workflow no n8n", "fig. 2: print do e-mail de aviso (90%) com cliente, valores e e-mails fictícios", "vídeo (opcional): execução do fluxo com dados de teste"],
+    "status": "em-producao"
+    },
+    {
+    "id": 11,
+    "key": "pjt11",
+    "fluxo": "checklist-pipedrive",
+    "slug": "automacao-funil-comercial-pipedrive-n8n",
+    "titulo": "Automação do Funil Comercial no Pipedrive",
+    "subtitulo": "Cadência de prospecção, avanço de etapa, importação de leads e ganho/perda parcial, tudo disparado por eventos do CRM",
+    "descricaoCurta": "Cadência de 9 tarefas e ganho parcial automáticos, disparados por eventos do CRM",
+    "categorias": ["automacao", "data"],
+    "tecnologias": ["n8n", "Pipedrive API", "Webhooks", "JavaScript", "n8n Form", "Google Chat"],
+    "imagens": [],
+    "midiaPendente": ["fig. 1: print do canvas do workflow (pode ser por bloco: cadência, importação, ganho parcial)", "fig. 2: print da mensagem de ganho parcial no Chat com nomes e valores fictícios", "fig. 3 (opcional): print do formulário de importação"],
+    "status": "em-producao"
     },
     {
     "id": 2,

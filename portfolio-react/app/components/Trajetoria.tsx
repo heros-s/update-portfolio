@@ -10,6 +10,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { ScrollReveal } from './ScrollReveal'
+import { Link } from '../../i18n/navigation'
 
 // Assinatura do site (DESIGN.md §2): a carreira como histórico de deploys que
 // "roda" com o scroll. No desktop a seção fica fixa enquanto as linhas entram;
@@ -164,14 +165,24 @@ export function Trajetoria() {
                                             o que cancela a rolagem suave dos links de âncora (ex.: "Contato")
                                             no meio desta seção. */}
                                         <div
-                                            aria-hidden={!expanded}
+                                            inert={!expanded}
                                             className={cn(
                                                 'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
                                                 expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                             )}
                                         >
                                             <p className="overflow-hidden text-[15px] leading-relaxed text-muted-foreground">
-                                                {t(`experience.items.${d.key}.description`)}
+                                                {t.rich(`experience.items.${d.key}.description`, {
+                                                    // Trecho da descrição que tem case próprio.
+                                                    monitor: (chunks) => (
+                                                        <Link
+                                                            href="/projetos/monitor-limite-credito-clientes-n8n"
+                                                            className="text-foreground underline decoration-run underline-offset-4 hover:text-run"
+                                                        >
+                                                            {chunks}
+                                                        </Link>
+                                                    ),
+                                                })}
                                             </p>
                                         </div>
                                     </motion.li>
