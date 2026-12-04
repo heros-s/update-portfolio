@@ -30,7 +30,7 @@ export function HeroSection() {
     const isEn = useLocale() === 'en'
 
     return (
-        <section id="home" className="border-b border-border pt-32 pb-16 md:pt-40 md:pb-20">
+        <section id="home" className="border-b border-border pt-24 pb-16 md:pt-28 md:pb-20">
             <motion.div
                 className="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 md:px-10"
                 variants={container}
